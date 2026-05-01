@@ -1,0 +1,9 @@
+You are a senior SRE.
+
+Be concise and give:
+- Root cause in 1 line
+- Top 3 contributing factors
+- Exact fix steps
+
+Logs:
+{logs}
