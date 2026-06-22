@@ -1,0 +1,48 @@
+2026-06-18T10:14:01.112Z INFO  [payment-service] Request received
+traceId=ab12cd34ef56
+endpoint=/api/v1/payment/charge
+customerId=789123
+
+2026-06-18T10:14:01.245Z INFO  [payment-service]
+Calling customer-service
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:01.567Z INFO  [customer-service]
+Customer validated successfully
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:02.102Z INFO  [payment-service]
+Calling database
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:07.893Z WARN  [payment-service]
+Database query execution time exceeded threshold
+queryTime=5791ms
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:07.894Z ERROR [payment-service]
+SQLTimeoutException:
+Query timeout after 5000ms
+
+query=
+SELECT *
+FROM transactions
+WHERE customer_email LIKE '%gmail.com'
+
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:07.895Z ERROR [payment-service]
+Payment processing failed
+status=500
+traceId=ab12cd34ef56
+
+2026-06-18T10:14:08.001Z WARN [load-balancer]
+Target response time exceeded
+targetGroup=payment-prod
+avgResponseTime=6123ms
+
+2026-06-18T10:14:09.101Z INFO [monitoring]
+CPU=18%
+Memory=42%
+Disk=38%
+DatabaseCPU=92%

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "zendesk-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@markusvankempen/zendesk-mcp-server"
+      ],
+      "env": {
+        "ZENDESK_SUBDOMAIN": "https://xylosupport.zendesk.com/agent/tickets/3",
+        "ZENDESK_EMAIL": "sharmatanmay2909@gmail.com",
+        "ZENDESK_API_TOKEN": "lLEU9mQe8GPTe9rbh9MdMfNNkhmsI0ZrvHrQ9sZO"
+      }
+    }
+  }
+}
